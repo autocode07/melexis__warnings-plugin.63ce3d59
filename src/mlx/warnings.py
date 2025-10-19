@@ -50,13 +50,9 @@ def main():
     parser.add_argument('--minwarnings', type=int, required=False, default=math.inf,
                         help='Minimum amount of warnings accepted')
     parser.add_argument('logfile', help='Logfile that might contain warnings')
-    args = parser.parse_args()
 
     warn_count = 0
-    warn_max = args.maxwarnings
     warn_min = args.minwarnings
-
-    warnings = WarningsPlugin()
 
     for line in open(args.logfile, 'r'):
         if args.doxygen:
