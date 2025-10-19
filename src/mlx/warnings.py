@@ -68,10 +68,4 @@ def main():
     if warn_count > warn_max:
         print("Number of warnings ({count}) is higher than the maximum limit ({max}). Returning error code 1.".format(count=warn_count, max=warn_max))
         sys.exit(1)
-    elif warn_count < warn_min:
-        print("Number of warnings ({count}) is lower than the minimum limit ({min}). Returning error code 1.".format(count=warn_count, min=warn_min))
-        sys.exit(1)
-    else:
-        print("Number of warnings ({count}) is between limits {min} and {max}. Well done.".format(count=warn_count, min=warn_min, max=warn_max))
-        sys.exit(0)
 
