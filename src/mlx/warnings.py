@@ -36,7 +36,7 @@ class WarningsPlugin:
             self.doxygen_counter += 1
 
     def return_doxygen_warnings(self):
-        print("{count} doxygen warnings found".format(count=self.doxygen_counter))
+        """TODO: Implement this function"""
         return self.doxygen_counter
 
 
