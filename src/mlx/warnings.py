@@ -64,7 +64,7 @@ def main():
         elif args.sphinx:
             warnings.check_sphinx_warnings(line)
 
-    warn_count = warnings.return_sphinx_warnings() + warnings.return_doxygen_warnings()
+    warn_count = warnings.return_doxygen_warnings() + warnings.return_sphinx_warnings()
     if warn_count > warn_max:
         print("Number of warnings ({count}) is higher than the maximum limit ({max}). Returning error code 1.".format(count=warn_count, max=warn_max))
         sys.exit(1)
