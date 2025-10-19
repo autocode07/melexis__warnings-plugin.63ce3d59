@@ -58,12 +58,6 @@ def main():
 
     warnings = WarningsPlugin()
 
-    for line in open(args.logfile, 'r'):
-        if args.doxygen:
-            warnings.check_doxygen_warnings(line)
-        elif args.sphinx:
-            warnings.check_sphinx_warnings(line)
-
     warn_count = warnings.return_sphinx_warnings() + warnings.return_doxygen_warnings()
     if warn_count > warn_max:
         print("Number of warnings ({count}) is higher than the maximum limit ({max}). Returning error code 1.".format(count=warn_count, max=warn_max))
