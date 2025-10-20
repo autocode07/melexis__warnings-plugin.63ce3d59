@@ -11,33 +11,47 @@ sphinx_pattern = re.compile(SPHINX_WARNING_REGEX)
 
 
 class WarningsPlugin:
+
     def __init__(self):
-        self.sphinx_counter = 0
-        self.doxygen_counter = 0
+        """TODO: Implement this function"""
+        self.sphinx_warning_count = 0
+        self.doxygen_warning_count = 0
 
     def check_sphinx_warnings(self, line):
-        '''
+        """
         Function for counting the number of sphinx warnings in a logfile.
         The function returns the number of warnings found
-        '''
-        if re.search(sphinx_pattern, line):
-            self.sphinx_counter += 1
+        """
+        """TODO: Implement this function"""
+        match = sphinx_pattern.match(line)
+        if match:
+            level = match.group(2)
+            if level in ['WARNING', 'ERROR', 'SEVERE']:
+                self.sphinx_warning_count += 1
+        return self.sphinx_warning_count
 
     def return_sphinx_warnings(self):
-        print("{count} sphinx warnings found".format(count=self.sphinx_counter))
-        return self.sphinx_counter
+        """TODO: Implement this function"""
+        return self.sphinx_warning_count
 
     def check_doxygen_warnings(self, line):
-        '''
+        """
         Function for counting the number of doxygen warnings in a logfile.
         The function returns the number of warnings found
-        '''
-        if re.search(doxy_pattern, line):
-            self.doxygen_counter += 1
+        """
+        """TODO: Implement this function"""
+        match = doxy_pattern.match(line)
+        if match:
+            # Check if it's a warning or error in any of the captured groups
+            if (match.group(3) and match.group(3).lower() in ['warning', 'error']) or \
+               (match.group(4) and match.group(4).lower() in ['warning', 'error']) or \
+               (match.group(6) and match.group(6).lower() in ['warning', 'error']):
+                self.doxygen_warning_count += 1
+        return self.doxygen_warning_count
 
     def return_doxygen_warnings(self):
-        print("{count} doxygen warnings found".format(count=self.doxygen_counter))
-        return self.doxygen_counter
+        """TODO: Implement this function"""
+        return self.doxygen_warning_count
 
 
 def main():
