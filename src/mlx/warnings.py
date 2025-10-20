@@ -16,12 +16,24 @@ class WarningsPlugin:
         self.doxygen_counter = 0
 
     def check_sphinx_warnings(self, line):
-        '''
+        """
         Function for counting the number of sphinx warnings in a logfile.
         The function returns the number of warnings found
-        '''
-        if re.search(sphinx_pattern, line):
-            self.sphinx_counter += 1
+        """
+        if not line:
+            return 0
+    
+        # Convert to lowercase for case-insensitive matching
+        line_lower = line.lower()
+    
+        # Count occurrences of common Sphinx warning patterns
+        warning_count = 0
+        warning_patterns = ['warning:', 'warning ']
+    
+        for pattern in warning_patterns:
+            warning_count += line_lower.count(pattern)
+    
+        return warning_count
 
     def return_sphinx_warnings(self):
         print("{count} sphinx warnings found".format(count=self.sphinx_counter))
