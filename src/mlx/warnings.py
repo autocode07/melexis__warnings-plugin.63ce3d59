@@ -28,10 +28,10 @@ class WarningsPlugin:
         return self.sphinx_counter
 
     def check_doxygen_warnings(self, line):
-        '''
+        """
         Function for counting the number of doxygen warnings in a logfile.
         The function returns the number of warnings found
-        '''
+        """
         if re.search(doxy_pattern, line):
             self.doxygen_counter += 1
 
